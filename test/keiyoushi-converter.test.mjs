@@ -185,3 +185,27 @@ test("importFromKeiyoushiSourceDir converts multisrc fixtures, enforces NSFW fil
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("wpcomics, liliana, foolslide, and fmreader templates and add-plugin scaffold CLI produce valid bundles", async () => {
+  const { scaffoldPluginFile } = await import("../scripts/add-plugin.mjs");
+  const { SUPPORTED_TEMPLATES } = await import("../scripts/templates.mjs");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "msync-tpl-"));
+  try {
+    for (const tpl of ["wpcomics", "liliana", "foolslide", "fmreader"]) {
+      assert.ok(SUPPORTED_TEMPLATES.includes(tpl));
+      const { plugin, targetPath } = scaffoldPluginFile({
+        template: tpl,
+        name: `Demo ${tpl}`,
+        url: `https://${tpl}.example.org`,
+        lang: "id",
+        outDir: tmp,
+      });
+      assert.ok(fs.existsSync(targetPath));
+      assert.equal(plugin.kind, "declarative_html");
+      assert.ok(plugin.manifest.allowedHosts.includes(`${tpl}.example.org`));
+      assert.ok(plugin.searchUrlTemplate.startsWith(`https://${tpl}.example.org/`));
+    }
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

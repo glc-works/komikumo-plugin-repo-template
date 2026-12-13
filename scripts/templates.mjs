@@ -16,6 +16,10 @@ export const SUPPORTED_TEMPLATES = Object.freeze([
   "heancms",
   "iken",
   "mangabox",
+  "wpcomics",
+  "liliana",
+  "foolslide",
+  "fmreader",
 ]);
 
 export function extractRootHost(rawUrl) {
@@ -260,6 +264,206 @@ export function buildMangaBoxPlugin({
   };
 }
 
+export function buildWpComicsPlugin({
+  pluginId,
+  name,
+  baseUrl,
+  lang = "en",
+  isNsfw = false,
+  version = "1.0.0",
+  extraHosts = [],
+}) {
+  const cleanBase = String(baseUrl).trim().replace(/\/+$/, "");
+  return {
+    $schema: SCHEMA_URL,
+    kind: "declarative_html",
+    manifest: {
+      pluginId: pluginId || slugifyPluginId(lang, name),
+      name: String(name).trim(),
+      lang: String(lang).trim().toLowerCase(),
+      version: String(version),
+      abiVersion: 1,
+      isNsfw: Boolean(isNsfw),
+      allowedHosts: buildAllowedHosts(cleanBase, extraHosts),
+      maxRequestsPerMinute: 30,
+    },
+    baseUrl: cleanBase,
+    popularUrlTemplate: `${cleanBase}/hot?page={page}`,
+    latestUrlTemplate: `${cleanBase}/?page={page}`,
+    searchUrlTemplate: `${cleanBase}/find-story?keyword={query}&page={page}`,
+    headers: {
+      Referer: `${cleanBase}/`,
+    },
+    search: {
+      item: "div.items div.item, .list-comic .item",
+      title: "h3 a, .jtip",
+      url: "h3 a, a.jtip",
+      cover: "img",
+      coverAttr: "data-original",
+      nextPage: "a.next-page, li.active + li a",
+    },
+    chapters: {
+      item: "div.list-chapter li.row, #nt_listchapter li.row",
+      name: "a",
+      url: "a",
+    },
+    pages: {
+      image: "div.reading-detail img, .page-chapter img",
+      imageAttr: "data-original",
+    },
+  };
+}
+
+export function buildLilianaPlugin({
+  pluginId,
+  name,
+  baseUrl,
+  lang = "en",
+  isNsfw = false,
+  version = "1.0.0",
+  extraHosts = [],
+}) {
+  const cleanBase = String(baseUrl).trim().replace(/\/+$/, "");
+  return {
+    $schema: SCHEMA_URL,
+    kind: "declarative_html",
+    manifest: {
+      pluginId: pluginId || slugifyPluginId(lang, name),
+      name: String(name).trim(),
+      lang: String(lang).trim().toLowerCase(),
+      version: String(version),
+      abiVersion: 1,
+      isNsfw: Boolean(isNsfw),
+      allowedHosts: buildAllowedHosts(cleanBase, extraHosts),
+      maxRequestsPerMinute: 30,
+    },
+    baseUrl: cleanBase,
+    popularUrlTemplate: `${cleanBase}/manga-list?sort=views&page={page}`,
+    latestUrlTemplate: `${cleanBase}/manga-list?sort=latest-updated&page={page}`,
+    searchUrlTemplate: `${cleanBase}/search?keyword={query}&page={page}`,
+    headers: {
+      Referer: `${cleanBase}/`,
+    },
+    search: {
+      item: ".item-summary, .manga-item, .list-manga-bycate .item",
+      title: "h3 a, .manga-title a",
+      url: "h3 a, .manga-title a",
+      cover: "img",
+      coverAttr: "data-src",
+      nextPage: "a[rel=next], .pagination a.next",
+    },
+    chapters: {
+      item: "ul.list-chapters li, .chapter-list li",
+      name: "a",
+      url: "a",
+    },
+    pages: {
+      image: ".chapter-content img, .reading-box img",
+      imageAttr: "data-src",
+    },
+  };
+}
+
+export function buildFoolSlidePlugin({
+  pluginId,
+  name,
+  baseUrl,
+  lang = "en",
+  isNsfw = false,
+  version = "1.0.0",
+  extraHosts = [],
+}) {
+  const cleanBase = String(baseUrl).trim().replace(/\/+$/, "");
+  return {
+    $schema: SCHEMA_URL,
+    kind: "declarative_html",
+    manifest: {
+      pluginId: pluginId || slugifyPluginId(lang, name),
+      name: String(name).trim(),
+      lang: String(lang).trim().toLowerCase(),
+      version: String(version),
+      abiVersion: 1,
+      isNsfw: Boolean(isNsfw),
+      allowedHosts: buildAllowedHosts(cleanBase, extraHosts),
+      maxRequestsPerMinute: 30,
+    },
+    baseUrl: cleanBase,
+    popularUrlTemplate: `${cleanBase}/directory/{page}/`,
+    latestUrlTemplate: `${cleanBase}/latest/{page}/`,
+    searchUrlTemplate: `${cleanBase}/search/?search={query}`,
+    headers: {
+      Referer: `${cleanBase}/`,
+    },
+    search: {
+      item: "div.group, div.list div.group",
+      title: "div.title a",
+      url: "div.title a",
+      cover: "img.preview",
+      coverAttr: "src",
+      nextPage: "div.next a",
+    },
+    chapters: {
+      item: "div.list div.element",
+      name: "div.title a",
+      url: "div.title a",
+    },
+    pages: {
+      image: "#page img.open, .inner img",
+      imageAttr: "src",
+    },
+  };
+}
+
+export function buildFmReaderPlugin({
+  pluginId,
+  name,
+  baseUrl,
+  lang = "en",
+  isNsfw = false,
+  version = "1.0.0",
+  extraHosts = [],
+}) {
+  const cleanBase = String(baseUrl).trim().replace(/\/+$/, "");
+  return {
+    $schema: SCHEMA_URL,
+    kind: "declarative_html",
+    manifest: {
+      pluginId: pluginId || slugifyPluginId(lang, name),
+      name: String(name).trim(),
+      lang: String(lang).trim().toLowerCase(),
+      version: String(version),
+      abiVersion: 1,
+      isNsfw: Boolean(isNsfw),
+      allowedHosts: buildAllowedHosts(cleanBase, extraHosts),
+      maxRequestsPerMinute: 30,
+    },
+    baseUrl: cleanBase,
+    popularUrlTemplate: `${cleanBase}/manga-list.html?listType=pagination&page={page}&sort=views&sort_type=DESC`,
+    latestUrlTemplate: `${cleanBase}/manga-list.html?listType=pagination&page={page}&sort=last_update&sort_type=DESC`,
+    searchUrlTemplate: `${cleanBase}/manga-list.html?name={query}&page={page}`,
+    headers: {
+      Referer: `${cleanBase}/`,
+    },
+    search: {
+      item: ".thumb-item-flow, .media",
+      title: ".series-title a, h3 a",
+      url: ".series-title a, h3 a",
+      cover: "img",
+      coverAttr: "data-src",
+      nextPage: "a.page-link[rel=next], li.active + li a",
+    },
+    chapters: {
+      item: "ul.list-chapters a, .list-chapters li",
+      name: ".chapter-name, a",
+      url: "a",
+    },
+    pages: {
+      image: "img.chapter-img, .chapter-content img",
+      imageAttr: "data-src",
+    },
+  };
+}
+
 export function buildPluginFromTemplate(templateName, options) {
   const key = String(templateName || "").trim().toLowerCase();
   switch (key) {
@@ -272,6 +476,14 @@ export function buildPluginFromTemplate(templateName, options) {
       return buildHeanCmsPlugin(options);
     case "mangabox":
       return buildMangaBoxPlugin(options);
+    case "wpcomics":
+      return buildWpComicsPlugin(options);
+    case "liliana":
+      return buildLilianaPlugin(options);
+    case "foolslide":
+      return buildFoolSlidePlugin(options);
+    case "fmreader":
+      return buildFmReaderPlugin(options);
     default:
       throw new Error(
         `Unsupported template '${templateName}'. Supported: ${SUPPORTED_TEMPLATES.join(", ")}`,

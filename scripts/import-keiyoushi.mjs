@@ -56,7 +56,7 @@ function walkFiles(dir, predicate, acc = []) {
  * quoted string literals and nested calls like `SimpleDateFormat("...", Locale.US)`.
  */
 function extractConstructorArgs(kotlinText) {
-  const headerRe = /:\s*(?:MangaThemesia|Madara|HeanCms|Iken|MangaBox)\s*\(/m;
+  const headerRe = /:\s*(?:MangaThemesia|Madara|HeanCms|Iken|MangaBox|WPComics|Liliana|FoolSlide|FMReader)\s*\(/m;
   const headerMatch = headerRe.exec(kotlinText);
   if (!headerMatch) return null;
   let i = headerMatch.index + headerMatch[0].length;
