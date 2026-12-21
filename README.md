@@ -1,8 +1,8 @@
-# MSync Portable Plugin Repository Template (BYOR • Non-APK)
+# Komikumo Portable Plugin Repository Template (BYOR • Non-APK)
 
-A standalone GitHub Pages template for publishing **third-party, non-APK MSync source plugin repositories** compatible with **`msync-sources` v2** across **Web PWA, Desktop (Tauri), Android, iOS, and HarmonyOS NEXT**.
+A standalone GitHub Pages template for publishing **third-party, non-APK Komikumo (formerly MSync) source plugin repositories** compatible with **`msync-sources` v2** across **Web PWA, Desktop (Tauri), Android, iOS, and HarmonyOS NEXT**.
 
-> **Zero APK installs & zero bundled sites**: MSync apps ship as empty shells (BYOR). Separate community repositories publish static `.msync-src.json` declarative JSON / HTML CSS-selector bundles alongside an **Ed25519-signed `index.json`** and **SHA-256 content hashes**.
+> **Zero APK installs & zero bundled sites**: Komikumo apps ship as empty shells (BYOR). Separate community repositories publish static `.msync-src.json` declarative JSON / HTML CSS-selector bundles alongside an **Ed25519-signed `index.json`** and **SHA-256 content hashes**.
 
 ---
 
@@ -20,7 +20,7 @@ plugins/*.msync-src.json
         ▼  (GitHub Pages CDN)
   https://<your-org>.github.io/<your-repo>/index.json
         │
-        ▼  (MSync Client — Rust WASM / UniFFI / NAPI)
+        ▼  (Komikumo Client — Rust WASM / UniFFI / NAPI)
   Verifies Ed25519 signature + pinned key + SHA-256 digest + active profile NSFW policy
 ```
 
@@ -45,7 +45,7 @@ Edit [`repo.config.json`](./repo.config.json) with your repository details and y
 ```json
 {
   "repoId": "my-community-repo",
-  "name": "My Community MSync Repo",
+  "name": "My Community Komikumo Repo",
   "website": "https://<your-user>.github.io/<your-repo>",
   "baseUrl": "https://<your-user>.github.io/<your-repo>",
   "signingKeyHex": "<64-hex-public-key-from-step-1>"
@@ -63,12 +63,12 @@ Edit [`repo.config.json`](./repo.config.json) with your repository details and y
 Place declarative JSON (`kind: "declarative_json"`) or HTML CSS-selector (`kind: "declarative_html"`) bundles inside `plugins/`.
 See the placeholder examples in [`plugins/`](./plugins/) and JSON Schema in [`schemas/msync-src.schema.json`](./schemas/msync-src.schema.json) (gives automatic autocomplete & validation in VS Code).
 
-### 5. Push to `main` & Connect in MSync
+### 5. Push to `main` & Connect in Komikumo
 Push to `main` — GitHub Actions automatically validates, hashes, Ed25519-signs `dist/index.json`, and deploys to GitHub Pages.
 
-In **MSync → Sources → Portable Non-APK Plugin Repos (BYOR)**:
+In **Komikumo → Sources → Portable Non-APK Plugin Repos (BYOR)**:
 1. Paste `https://<your-user>.github.io/<your-repo>/index.json`
-2. Optionally paste your `signingKeyHex` (or let MSync auto-pin it on first verification)
+2. Optionally paste your `signingKeyHex` (or let Komikumo auto-pin it on first verification)
 3. Click **+ Add & Verify Repo** → install any plugin (SHA-256 verified inside Rust).
 
 ---
