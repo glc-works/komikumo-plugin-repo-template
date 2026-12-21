@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://glc-works.github.io/msync-plugin-repo-template/schemas/msync-src.schema.json",
-  "title": "MSync Portable Non-APK Source Plugin Bundle (.msync-src.json)",
+  "$id": "https://glc-works.github.io/komikumo-plugin-repo-template/schemas/msync-src.schema.json",
+  "title": "Komikumo Portable Non-APK Source Plugin Bundle (.msync-src.json)",
   "description": "Portable non-APK source plugin (Tier-1 JSON, Tier-2 HTML CSS-selector, or Tier-3 wasmi WASM sandbox) executed inside Rust msync-sources.",
   "oneOf": [
     { "$ref": "#/$defs/declarativeJsonBundle" },

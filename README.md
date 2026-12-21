@@ -29,7 +29,7 @@ plugins/*.msync-src.json
 ## 5-Minute Setup (Fork or "Use this template")
 
 ### 1. Generate Your Ed25519 Signing Keypair
-Run locally (requires Node 20+, zero `npm install` needed — or use `msync plugin keygen` from [`msync-core`](https://github.com/glc-works/msync-core)):
+Run locally (requires Node 20+, zero `npm install` needed — or use `msync plugin keygen` from [`msync-core`](https://github.com/glc-works/komikumo-core)):
 
 ```bash
 npm run keygen
@@ -86,7 +86,7 @@ npm run build:dry && npm run verify
 MSYNC_REPO_SEED_HEX="<your-64-hex-seed>" npm run build && npm run verify
 ```
 
-Cross-check with the Rust CLI from `glc-works/msync-core`:
+Cross-check with the Rust CLI from `glc-works/komikumo-core`:
 
 ```bash
 msync plugin verify-repo dist/index.json --allowed-host <your-user>.github.io --key-hex <signingKeyHex>
