@@ -1,9 +1,9 @@
 /**
- * Generic non-APK MSync plugin template builders for common multi-site manga CMS families:
+ * Generic non-APK Komikumo plugin template builders for common multi-site manga CMS families:
  * - mangathemesia (WP-Manga / MangaStream with `ts_reader.run` JSON page extraction)
  * - madara (WordPress Madara with `POST /ajax/chapters/` support)
  * - heancms / iken (REST JSON API with `responseFormat: "heancms"`)
- * - mangabox (MangaBox / Manganato HTML layout with Referer header)
+ * - mangabox (MangaBox HTML layout with Referer header)
  *
  * No third-party site URLs are bundled here (BYOR). Callers supply their own baseUrl/metadata.
  */

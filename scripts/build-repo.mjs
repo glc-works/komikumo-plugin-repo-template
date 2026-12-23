@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds a static, Ed25519-signed MSync BYOR plugin repository into `dist/`:
+ * Builds a static, Ed25519-signed Komikumo BYOR plugin repository into `dist/`:
  * - `dist/index.json` (`SignedPluginRepoIndex`: `{ payloadJson, signatureHex }`)
  * - `dist/plugins/<file>.msync-src.json` (exact byte-preserved copies matching SHA-256)
  * - `dist/index.html` (human-friendly landing page showing repo URL, pinned key, and plugin list)
@@ -282,7 +282,7 @@ function renderLandingHtml({ index, indexUrl }) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${escapeHtml(index.name)} — MSync Plugin Repo</title>
+  <title>${escapeHtml(index.name)} — Komikumo Plugin Repo</title>
   <style>
     :root { color-scheme: dark; --bg:#0d1117; --card:#161b22; --border:#30363d; --ink:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --ok:#3fb950; --warn:#f85149; }
     body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
@@ -303,10 +303,10 @@ function renderLandingHtml({ index, indexUrl }) {
   <main>
     <div class="card">
       <h1>${escapeHtml(index.name)}</h1>
-      <p class="muted">Portable non-APK MSync source plugin repository (Ed25519 signed + SHA-256 verified). No APK installation required.</p>
+      <p class="muted">Portable non-APK Komikumo source plugin repository (Ed25519 signed + SHA-256 verified). No APK installation required.</p>
       <p><strong>Repo Index URL:</strong><br/><code>${escapeHtml(indexUrl)}</code></p>
       <p><strong>Pinned Ed25519 Public Key:</strong><br/><code>${escapeHtml(index.signingKeyHex)}</code></p>
-      <p class="muted">Paste the Repo Index URL (and optionally the Pinned Public Key) into <strong>MSync → Sources → Portable Non-APK Plugin Repos (BYOR)</strong>.</p>
+      <p class="muted">Paste the Repo Index URL (and optionally the Pinned Public Key) into <strong>Komikumo → Sources → Portable Non-APK Plugin Repos (BYOR)</strong>.</p>
     </div>
     <div class="card">
       <h2 style="margin-top:0; font-size:18px;">Published Plugins (${index.plugins.length})</h2>

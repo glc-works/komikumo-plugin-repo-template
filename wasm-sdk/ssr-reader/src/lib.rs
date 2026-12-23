@@ -1,11 +1,11 @@
-//! Tier-3 zero-import WASM plugin starter kit for MSync (`msync_plugin_abi = 1`).
+//! Tier-3 zero-import WASM plugin starter kit for Komikumo (`msync_plugin_abi = 1`).
 //!
 //! Demonstrates every modern site pattern that cannot be handled by Tier-2 HTML alone:
 //! 1. Popular, Latest, and Search with Sort / Status / Genre filters.
 //! 2. Balanced JSON extraction from SSR HTML `<script>` blocks (Astro / Next.js / custom SSR).
 //! 3. Dynamic slug handling & locked/premium chapter markers (`[Locked]` / `hideLocked`).
 //! 4. Built-in `#msync-tile=grid:...` and `#msync-tile=vstrips:...` fragment helpers for
-//!    Mihon Sync's generic `PortableTileDescrambler`.
+//!    Komikumo's generic `PortableTileDescrambler`.
 //!
 //! Strictly BYOR: ships with `reader.example.org` / `cdn.example.org` template placeholders only.
 
@@ -111,7 +111,7 @@ pub enum PluginParsedOutput {
     Pages { pages: PageList },
 }
 
-/// Attaches a generic grid-descrambling fragment consumed by Mihon Sync's `PortableTileDescrambler`.
+/// Attaches a generic grid-descrambling fragment consumed by Komikumo's `PortableTileDescrambler`.
 /// Example: `https://cdn.example.org/p1.webp#msync-tile=grid:2x2:3,1,0,2`
 pub fn attach_grid_tile_fragment(image_url: &str, cols: u32, rows: u32, order: &[u32]) -> String {
     let base = image_url.split('#').next().unwrap_or(image_url);
@@ -416,7 +416,7 @@ pub fn parse_response(input: &WasmParseInput) -> PluginParsedOutput {
     }
 }
 
-// ---------- MSync WASM Guest ABI (msync_plugin_abi = 1) ----------
+// ---------- Komikumo WASM Guest ABI (msync_plugin_abi = 1) ----------
 
 #[no_mangle]
 pub extern "C" fn msync_alloc(len: i32) -> i32 {

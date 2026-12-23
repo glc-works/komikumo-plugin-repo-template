@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Template for separate Ed25519-signed non-APK MSync plugin repositories (BYOR, GitHub Pages).",
+  "description": "Template for separate Ed25519-signed non-APK Komikumo plugin repositories (BYOR, GitHub Pages).",
   "scripts": {
     "keygen": "node scripts/keygen.mjs",
     "build": "node scripts/build-repo.mjs",
     "build:dry": "node scripts/build-repo.mjs --ephemeral",
     "verify": "node scripts/verify-repo.mjs",
-    "import:keiyoushi": "node scripts/import-keiyoushi.mjs",
+    "import:external": "node scripts/import-external-repo.mjs",
     "add:plugin": "node scripts/add-plugin.mjs",
     "build:wasm": "node scripts/build-wasm.mjs",
     "test": "node --test test/*.test.mjs"

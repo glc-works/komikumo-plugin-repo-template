@@ -96,24 +96,24 @@ msync plugin verify-repo dist/index.json --allowed-host <your-user>.github.io --
 
 ## Converting Multisrc Templates (`mangathemesia`, `madara`, `heancms`, `iken`, `mangabox`)
 
-This template includes a generic BYOR converter (`scripts/import-keiyoushi.mjs`) and template factories (`scripts/templates.mjs`) for the 4 largest multi-site manga CMS families supported natively by `msync-sources` v0.5.0+:
+This template includes a generic BYOR converter (`scripts/import-external-repo.mjs`) and template factories (`scripts/templates.mjs`) for the 4 largest multi-site manga CMS families supported natively by `msync-sources` v0.5.0+:
 
 - **`mangathemesia`** — WP-Manga / MangaStream (`ts_reader.run` JSON page extraction + CSS fallback)
 - **`madara`** — WordPress Madara (`POST /ajax/chapters/` + `Referer` & `X-Requested-With`)
 - **`heancms` / `iken`** — REST JSON API (`responseFormat: "heancms"`)
-- **`mangabox`** — MangaBox / Manganato HTML layout
+- **`mangabox`** — MangaBox HTML layout
 
 ### Local CLI Conversion
 ```bash
-# Convert from a local checkout of a Keiyoushi-compatible extensions-source tree:
-npm run import:keiyoushi -- \
+# Convert from a local checkout of a third-party APK/multisrc extension source tree:
+npm run import:external -- \
   --source-dir /path/to/extensions-source \
   --templates mangathemesia,madara,heancms,iken,mangabox \
   --langs id,en,all \
   --clean
 
 # Or convert from your own JSON list of sites:
-npm run import:keiyoushi -- --manifest my-sources.json --clean
+npm run import:external -- --manifest my-sources.json --clean
 ```
 *(Overrides requiring custom JVM/QuickJS/Bitmap decryptors are automatically skipped with a transparent report; NSFW sources are excluded unless `--include-nsfw` is passed.)*
 

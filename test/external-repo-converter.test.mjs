@@ -11,12 +11,12 @@ import {
   SUPPORTED_TEMPLATES,
 } from "../scripts/templates.mjs";
 import {
-  importFromKeiyoushiSourceDir,
+  importFromExternalSourceDir,
   importFromManifest,
   parseMultisrcKotlinOverride,
-} from "../scripts/import-keiyoushi.mjs";
+} from "../scripts/import-external-repo.mjs";
 
-test("all 4 multisrc templates produce valid MSync bundles passing strict validation", () => {
+test("all 4 multisrc templates produce valid Komikumo bundles passing strict validation", () => {
   const samples = [
     ["mangathemesia", { name: "Demo Themesia", baseUrl: "https://themesia.example", lang: "id" }],
     ["madara", { name: "Demo Madara", baseUrl: "https://madara.example", lang: "en" }],
@@ -53,7 +53,7 @@ test("all 4 multisrc templates produce valid MSync bundles passing strict valida
 
 test("parseMultisrcKotlinOverride extracts standard configs and rejects custom JS/Bitmap decryptors", () => {
   const themesiaKt = `
-    package eu.kanade.tachiyomi.extension.id.demokomik
+    package org.example.extension.id.demokomik
     class DemoKomik : MangaThemesia("Demo Komik", "https://demokomik.example", "id", "/komik")
   `;
   const ok = parseMultisrcKotlinOverride(themesiaKt, "mangathemesia", {
@@ -77,7 +77,7 @@ test("parseMultisrcKotlinOverride extracts standard configs and rejects custom J
   assert.match(rejected.reason, /custom-logic/);
 });
 
-test("importFromKeiyoushiSourceDir converts multisrc fixtures, enforces NSFW filter, and signs/verifies cleanly", () => {
+test("importFromExternalSourceDir converts multisrc fixtures, enforces NSFW filter, and signs/verifies cleanly", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "msync-import-test-"));
   try {
     // Fake multisrc/overrides tree
@@ -132,7 +132,7 @@ test("importFromKeiyoushiSourceDir converts multisrc fixtures, enforces NSFW fil
     );
 
     // Default includeNsfw=false excludes NSFW source
-    const reportSfw = importFromKeiyoushiSourceDir({
+    const reportSfw = importFromExternalSourceDir({
       sourceDir: path.join(tmp, "src-repo"),
       outDir: pluginsDir,
       langs: ["id", "en"],
@@ -170,7 +170,7 @@ test("importFromKeiyoushiSourceDir converts multisrc fixtures, enforces NSFW fil
       path.join(modernDir, "build.gradle.kts"),
       'name = "Modern Komik"\nlang = "id"\nbaseUrl = "https://modernkomik.example"\nversionCode = 3\ntheme = "madara"\n',
     );
-    const modernReport = importFromKeiyoushiSourceDir({
+    const modernReport = importFromExternalSourceDir({
       sourceDir: path.join(tmp, "modern-repo"),
       outDir: pluginsDir,
       cleanOut: true,

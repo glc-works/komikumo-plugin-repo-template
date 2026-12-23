@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_repo_url:
-        description: "HTTPS Git URL of a Keiyoushi-compatible extensions-source repository (BYOR — never hardcoded)"
+        description: "HTTPS Git URL of a third-party multisrc extension source repository (BYOR — never hardcoded)"
         required: true
         type: string
       templates:
@@ -18,7 +18,7 @@ on:
         default: "id,en,all"
         type: string
       include_nsfw:
-        description: "Include NSFW-tagged sources (isolated to Private Vault profiles in MSync)"
+        description: "Include NSFW-tagged sources (isolated to Private Vault profiles in Komikumo)"
         required: false
         default: false
         type: boolean
@@ -71,7 +71,7 @@ jobs:
           if [ -n "$LANGS" ]; then ARGS+=(--langs "$LANGS"); fi
           if [ "$INCLUDE_NSFW" = "true" ]; then ARGS+=(--include-nsfw); fi
           if [ "$CLEAN_EXISTING" = "true" ]; then ARGS+=(--clean); fi
-          node scripts/import-keiyoushi.mjs "${ARGS[@]}"
+          node scripts/import-external-repo.mjs "${ARGS[@]}"
 
       - name: Build, Ed25519-sign, and verify repository index
         env:

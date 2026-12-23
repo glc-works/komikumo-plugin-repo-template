@@ -189,14 +189,14 @@ test("SSRF host checks allow public fc/fd domains and block RFC1918, CGNAT, and 
   assert.throws(() => seedHexToKeyPair("a".repeat(64) + "zzzz"), /64 hex characters/i);
 });
 
-test("import-keiyoushi handles nested constructor parentheses and modern src/ .kt overrides", async () => {
-  const { parseMultisrcKotlinOverride, importFromKeiyoushiSourceDir } = await import(
-    "../scripts/import-keiyoushi.mjs"
+test("import-external-repo handles nested constructor parentheses and modern src/ .kt overrides", async () => {
+  const { parseMultisrcKotlinOverride, importFromExternalSourceDir } = await import(
+    "../scripts/import-external-repo.mjs"
   );
 
   // Nested parentheses (SimpleDateFormat) must not truncate constructor parsing or pollute stringLiterals
   const nestedKt = `
-    package eu.kanade.tachiyomi.extension.id.komikdemo
+    package org.example.extension.id.komikdemo
     class KomikDemo : MangaThemesia(
       "Komik Demo",
       "https://komikdemo.example",
@@ -215,7 +215,7 @@ test("import-keiyoushi handles nested constructor parentheses and modern src/ .k
   assert.equal(parsed.spec.mangaUrlDirectory, "/komik");
 
   // Modern src/<lang>/<site>/ layout must still respect .kt property overrides
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "msync-keiyoushi-"));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "komikumo-external-"));
   try {
     const siteDir = path.join(tmpDir, "src", "en", "custommadara");
     fs.mkdirSync(siteDir, { recursive: true });
@@ -228,7 +228,7 @@ test("import-keiyoushi handles nested constructor parentheses and modern src/ .k
       `class CustomMadara : Madara("Custom Madara", "https://custommadara.example", "en") {\n  override val mangaSubString = "series"\n  override val useNewChapterEndpoint = false\n}\n`,
     );
     const outDir = path.join(tmpDir, "out");
-    const report = importFromKeiyoushiSourceDir({ sourceDir: tmpDir, outDir });
+    const report = importFromExternalSourceDir({ sourceDir: tmpDir, outDir });
     assert.equal(report.converted.length, 1);
     const bundle = JSON.parse(
       fs.readFileSync(path.join(outDir, report.converted[0].file), "utf8"),

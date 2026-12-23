@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * Generic converter CLI: transforms Keiyoushi-compatible multisrc overrides (or a custom JSON manifest)
- * into validated MSync non-APK `.msync-src.json` plugin bundles.
+ * Generic converter CLI: transforms third-party APK/multisrc extension source overrides
+ * (or a custom JSON manifest) into validated Komikumo non-APK `.msync-src.json` plugin bundles.
  *
  * Supported multisrc families:
  *   mangathemesia, madara, heancms, iken, mangabox
  *
  * Examples:
- *   node scripts/import-keiyoushi.mjs --source-dir /path/to/extensions-source --langs id,en --templates mangathemesia,madara,heancms,mangabox
- *   node scripts/import-keiyoushi.mjs --manifest my-sources.json --out-dir plugins
+ *   node scripts/import-external-repo.mjs --source-dir /path/to/extensions-source --langs id,en --templates mangathemesia,madara,heancms,mangabox
+ *   node scripts/import-external-repo.mjs --manifest my-sources.json --out-dir plugins
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -121,7 +121,7 @@ function extractKotlinPropertyOverrides(kotlinText, argsRaw, tpl, baseUrl, strin
 }
 
 /**
- * Parses a single Keiyoushi multisrc Kotlin override file into a normalized source descriptor.
+ * Parses a single third-party multisrc Kotlin override file into a normalized source descriptor.
  * Returns `{ ok: true, spec }` or `{ ok: false, reason }`.
  */
 export function parseMultisrcKotlinOverride(kotlinText, templateName, gradleInfo = {}) {
@@ -254,7 +254,7 @@ function parseBuildGradle(siteDir) {
   };
 }
 
-export function importFromKeiyoushiSourceDir({
+export function importFromExternalSourceDir({
   sourceDir,
   outDir = DEFAULT_OUT_DIR,
   templates = SUPPORTED_TEMPLATES,
@@ -491,8 +491,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!opts.sourceDir && !opts.manifest) {
     console.error(
       "Usage:\n" +
-        "  node scripts/import-keiyoushi.mjs --source-dir <extensions-source-path> [--templates mangathemesia,madara,heancms,iken,mangabox] [--langs id,en,all] [--include-nsfw] [--clean] [--out-dir plugins]\n" +
-        "  node scripts/import-keiyoushi.mjs --manifest <sources.json> [--include-nsfw] [--clean] [--out-dir plugins]",
+        "  node scripts/import-external-repo.mjs --source-dir <extensions-source-path> [--templates mangathemesia,madara,heancms,iken,mangabox] [--langs id,en,all] [--include-nsfw] [--clean] [--out-dir plugins]\n" +
+        "  node scripts/import-external-repo.mjs --manifest <sources.json> [--include-nsfw] [--clean] [--out-dir plugins]",
     );
     process.exit(2);
   }
@@ -504,7 +504,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         includeNsfw: Boolean(opts.includeNsfw),
         cleanOut: Boolean(opts.cleanOut),
       })
-    : importFromKeiyoushiSourceDir({
+    : importFromExternalSourceDir({
         sourceDir: path.resolve(opts.sourceDir),
         outDir: opts.outDir ? path.resolve(opts.outDir) : DEFAULT_OUT_DIR,
         templates: opts.templates || SUPPORTED_TEMPLATES,

@@ -2,7 +2,7 @@
 name = "msync-wasm-ssr-reader"
 version = "0.1.0"
 edition = "2021"
-description = "Zero-import Tier-3 WASM starter kit for MSync (SSR JSON extraction, Latest/FilterList, locked chapters, and #msync-tile descrambling fragments)"
+description = "Zero-import Tier-3 WASM starter kit for Komikumo (SSR JSON extraction, Latest/FilterList, locked chapters, and #msync-tile descrambling fragments)"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
